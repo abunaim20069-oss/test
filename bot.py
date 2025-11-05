@@ -26,7 +26,7 @@ if not SESSION_STRING:
     sys.exit(1)
 
 # Setup logging
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s")
+logging.basicConfig(level=logging.WARNING, format="%(asctime)s | %(message)s")
 log = logging.getLogger("relay")
 
 # Helper: Filter only plain text messages
@@ -80,7 +80,7 @@ async def main():
         else:
             log.info("📤 Relayed to bot2 successfully")
 
-    log.info("🚀 Relay bot running. Ctrl+C to stop.")
+    print("🚀 Relay bot running. Ctrl+C to stop.")
     await client.run_until_disconnected()
 
 if __name__ == "__main__":
